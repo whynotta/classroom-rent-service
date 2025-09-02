@@ -32,4 +32,10 @@ public class BookingController {
         }else
             return ResponseEntity.ok(bookingDto);
     }
+    @DeleteMapping("/delete")
+    public ResponseEntity<?> deleteBooking(@RequestParam Long bookingId,@RequestParam Long userId){
+        BookingDto cancelled = bookingService.cancelBooking(bookingId,userId);
+        return ResponseEntity.ok(cancelled);
+    }
+
 }

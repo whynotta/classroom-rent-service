@@ -2,6 +2,7 @@ package kg.megalab.classroomrentservice.service.impl;
 
 import kg.megalab.classroomrentservice.exception.UserNotFound;
 import kg.megalab.classroomrentservice.models.User;
+import kg.megalab.classroomrentservice.models.enums.UserRole;
 import kg.megalab.classroomrentservice.repositories.UserRepo;
 import kg.megalab.classroomrentservice.service.UserService;
 import org.springframework.stereotype.Service;
