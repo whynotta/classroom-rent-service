@@ -4,6 +4,10 @@ import jakarta.validation.Valid;
 import kg.megalab.classroomrentservice.models.dto.BookingCreateDto;
 import kg.megalab.classroomrentservice.models.dto.BookingDto;
 
+import java.util.List;
+
 public interface BookingService {
     BookingDto book(@Valid BookingCreateDto bookingCreateDto);
+
+    List<BookingDto> getBookingDtosByUserId(Long userId);
 }

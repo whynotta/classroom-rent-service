@@ -10,6 +10,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface BookingMapper {
     BookingMapper INSTANCE = Mappers.getMapper(BookingMapper.class);
@@ -22,4 +24,7 @@ public interface BookingMapper {
     @Mapping(source = "user.id", target = "userId")
     @Mapping(source = "room.id", target = "roomId")
     BookingDto bookingToBookingDto(Booking booking);
+
+
+    List<BookingDto> bookingsToBookingDtos(List<Booking> bookings);
 }

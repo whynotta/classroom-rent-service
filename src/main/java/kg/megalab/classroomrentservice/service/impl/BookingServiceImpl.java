@@ -13,6 +13,8 @@ import kg.megalab.classroomrentservice.service.RoomService;
 import kg.megalab.classroomrentservice.service.UserService;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class BookingServiceImpl implements BookingService {
     private final BookingRepo bookingRepo;
@@ -37,5 +39,11 @@ public class BookingServiceImpl implements BookingService {
         booking = bookingRepo.save(booking);
 
         return bookingMapper.bookingToBookingDto(booking);
+    }
+
+    @Override
+    public List<BookingDto> getBookingDtosByUserId(Long userId) {
+        List<Booking> bookings = bookingRepo.findAllByUserId(userId);
+        return bookingMapper.bookingsToBookingDtos(bookings);
     }
 }
